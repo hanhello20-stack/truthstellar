@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthStellar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #0c1226;
+            color: #333;
+            overflow-x: hidden;
+            transition: background-color 1s ease, color 1s ease;
+        }
+
+        /* THE GALAXY BACKGROUND */
+        .galaxy-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 182, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(173, 216, 230, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 40%, #4a2c6e 70%, #8a4f8c 100%);
+            z-index: -2;
+            transition: opacity 1s ease;
+        }
+
+        /* THE DARK VOID BACKGROUND */
+        .void-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000000;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        body.dark-theme .galaxy-bg { opacity: 0; }
+        body.dark-theme .void-bg { opacity: 1; }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle { color: #ccc; margin-bottom: 50px; font-size: 1.2rem; }
+
+        /* FLOATING CLOUDS */
+        .cloud {
+            position: absolute;
+            background: rgba(200, 160, 255, 0.2);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+        }
+        .cloud1 { width: 400px; height: 200px; top: 10%; left: -100px; animation: drift 20s infinite alternate; }
+        .cloud2 { width: 500px; height: 250px; bottom: 20%; right: -100px; animation: drift 25s infinite alternate-reverse; }
+
+        @keyframes drift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+
+        /* THE PLATFORM AND CHARACTERS */
+        .platform {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            height: 250px;
+            background: #f4f1ea;
+            border-radius: 50% 50% 10px 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), inset 0 5px 15px rgba(255,255,255,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+            z-index: 5;
+        }
+
+        .char-img {
+            max-height: 350px;
+            margin: 0 10px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 10px rgba(0,0,0,0.5));
+            animation: floatChar 4s ease-in-out infinite;
+        }
+        .char-img:nth-child(1) { animation-delay: 0s; max-height: 300px; }
+        .char-img:nth-child(2) { animation-delay: 0.5s; max-height: 400px; }
+        .char-img:nth-child(3) { animation-delay: 1s; max-height: 300px; }
+
+        @keyframes floatChar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* THE BALLOON */
+        .balloon {
+            position: absolute;
+            top: -80px;
+            right: 25%;
+            width: 100px;
+            cursor: pointer;
+            animation: floatBalloon 3s ease-in-out infinite;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* DARK THEME STYLES */
+        body.dark-theme { color: #888; }
+        body.dark-theme h1, body.dark-theme .subtitle { color: #b93a3a; font-family: 'Special Elite', cursive; }
+        .char-img.burnt { animation: none; filter: grayscale(100%) brightness(0.3) contrast(2); }
+        .missile { width: 200px; right: 10%; top: -50px; cursor: default; }
+
+        /* THE DARK LAYER LETTER */
+        .hidden { display: none !important; }
+        .dark-layer {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 20px;
+            background-color: #000;
+        }
+
+        .letter {
+            background: #e8e4d9;
+            padding: 60px;
+            max-width: 700px;
+            text-align: left;
+            font-family: 'Special Elite', cursive;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #222;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            transform: rotate(-1deg);
+            margin-bottom: 50px;
+            background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+        }
+
+        .letter p { margin-bottom: 15px; }
+        .vn-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: #111;
+            color: #b93a3a;
+            border: 2px solid #b93a3a;
+            text-decoration: none;
+            font-family: 'Special Elite', cursive;
+            cursor: pointer;
+        }
+
+        .son-drawing {
+            max-width: 600px;
+            cursor: pointer;
+            border: 10px solid white;
+            transform: rotate(2deg);
+            transition: transform 0.3s;
+        }
+        .son-drawing:hover { transform: scale(1.05) rotate(0); }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUNDS -->
+    <div class="galaxy-bg"></div>
+    <div class="void-bg"></div>
+
+    <!-- LIGHT LAYER -->
+    <div id="light-layer">
+        <section class="hero">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            
+            <h1>TruthStellar</h1>
+            <p class="subtitle">A mixed-media journey through time and wishes.</p>
+            
+            <div class="platform">
+                <!-- Balloon -->
+                <img src="red_balloon.png" id="balloon" class="balloon" alt="Red Balloon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/e2/Red_balloon_icon.svg'; this.style.width='60px';">
+                
+                <!-- Characters (Make sure your files are named exactly like this) -->
+                <img src="milena-light.png" id="milena" class="char-img" alt="Milena" onerror="this.src='https://via.placeholder.com/150?text=Milena';">
+                <img src="stella-light.png" id="stella" class="char-img" alt="Stella" onerror="this.src='https://via.placeholder.com/200?text=Stella';">
+                <img src="andrej-light.png" id="andrej" class="char-img" alt="Andrej" onerror="this.src='https://via.placeholder.com/150?text=Andrej';">
+            </div>
+            <p style="color: #fff; margin-top: 20px; font-weight: bold;">Click the balloon.</p>
+        </section>
+    </div>
+
+    <!-- DARK LAYER (Hidden at first) -->
+    <div id="dark-layer" class="hidden">
+        <section class="dark-layer">
+            <div class="letter">
+                <p>Milena,</p>
+                <p>It’s cold today. The city is rebuilding, concrete and steel swallowing the old cobblestones. I walked past the old schoolhouse today. The one where you used to teach. It’s been repurposed into a municipal office now. Dull, gray, bureaucratic. It made me think of you.</p>
+                <p>I know this will be the last letter I send to this address. My wife says it’s morbid, writing to a ghost. She says it’s holding me back. She wants me to move on, to look forward. I suppose I have to try. For the kids.</p>
+                <p>I still think about Stella. We were just kids, Milena. We didn't understand the sheer weight of what she was trying to do. She told us she was going to fix it. She was going to go back and stop the world from breaking.</p>
+                <p>I just thought I was following you and a glowing star into the best game of make-believe I’d ever played. I wanted to believe her so badly. I wanted to believe that a glowing star and two kids could rewrite history.</p>
+                <p>But history is stubborn. It moves like a freight train, and we were just pebbles on the track. The war happened anyway. The world burned anyway. Stella failed. Or maybe she didn't, and this is just the best timeline we were allowed to have.</p>
+                <p>You believed in her until the very end. Even when the bombs fell, you held onto that childish, impulsive hope. You were always braver than me. You were the voice of reason when I was too scared to admit I was terrified. And when the war took you, it took the best part of all of us.</p>
+                <p>Watching you and Stella try to save the world... it left a mark on me that I can never erase. It’s because of you two that I refuse to let the story die.</p>
+                <p>I've been telling my son about it. About the shooting star that came to the ruins, and the brave girl who tried to help her fix it. He’s an artist, you know. He sketches all day. He’s drawing you, Milena. He’s drawing Stella. He’s drawing the two of us as kids, looking up at the sky.</p>
+                <p>I don't know if anyone will ever believe it. Who would believe a story about time-traveling stars and paper-cutout wishes? But my son thinks he can make something out of it. I told him to do it. If I can't drag you back to life, I’ll make sure our story lives on forever.</p>
+                <p>You are dead, Milena. But you are not gone. You will live on in ink, in paper, and in the hearts of every kid who wishes for a better world.</p>
+                <p style="margin-top: 40px;">Yours, always,<br>Andrej</p>
+                
+                <a href="#" class="vn-button">Read the Visual Novel</a>
+            </div>
+
+            <!-- Clickable Son's Drawing -->
+            <img src="background_drawing.png" class="son-drawing" alt="Son's Drawing" onerror="this.src='https://via.placeholder.com/600x400/111/555?text=Click+Here+For+Visual+Novel';">
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const balloon = document.getElementById('balloon');
+            const lightLayer = document.getElementById('light-layer');
+            const darkLayer = document.getElementById('dark-layer');
+
+            balloon.addEventListener('click', () => {
+                // Swap balloon to missile
+                balloon.src = 'fighter_jet.png';
+                balloon.onerror = function() { this.style.opacity = 0; };
+                balloon.classList.add('missile');
+                
+                // Swap characters to dark versions
+                document.getElementById('milena').src = 'milena-dark.png';
+                document.getElementById('stella').src = 'stella-dark.png';
+                
+                // Apply burnt filter
+                document.querySelectorAll('.char-img').forEach(img => {
+                    img.classList.add('burnt');
+                });
+
+                // Change theme to black
+                document.body.classList.add('dark-theme');
+
+                // After 1.5 seconds, hide the light layer and show the letter
+                setTimeout(() => {
+                    lightLayer.classList.add('hidden');
+                    darkLayer.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
